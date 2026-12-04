@@ -3,36 +3,25 @@ class Solidinvoice < Formula
   homepage "https://solidinvoice.co"
   license "MIT"
 
-  bottle do
-    root_url "https://github.com/SolidWorx/homebrew-tap/releases/download/solidinvoice-3.1.2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "59f75a7c2dfbac741dd32713b0c87fb5c070f08971b505b008feddf5a9128e96"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0cd4b4e1a4b1b165226cd4042a872dcdaffc84a9fd0fa9e1dc2b7b216a035f9d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "182a6ca4d101a9b4454bb50f570404758af320d6ec0b02b5124f59e6fdc0cfe5"
-    sha256 cellar: :any_skip_relocation, tahoe:         "5dd152f0eb44d21f0dc97cfde64bb9e69edaa2c1e910eb366ee6e18a5ea74c3e"
-    sha256 cellar: :any_skip_relocation, sequoia:       "05455839c348d8cb7b74e45788a596b23868ab8be2d52037abf620ebe2560f5f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "714a169bbf9e895bfa6e83483701d2c5614a6027d44acbbd6dfc0aae393e83c4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0930111238d7233ef0cec4c4d68ab4e08a4c57016cba2440d9fc69d973cea2ca"
-  end
-
   on_macos do
     if Hardware::CPU.intel?
-      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.2/solidinvoice-mac-amd64"
-      sha256  "69f9045691a0869215b636f54e1c0f1ec33b9bb58bef50168d2227eefe7e796b"
+      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.4/solidinvoice-mac-amd64"
+      sha256  "ef871b69b5e392e0fb8666a2d55aaada4c1ef6da77dcf4e2546f0231d765fae9"
     end
     if Hardware::CPU.arm?
-      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.2/solidinvoice-mac-arm64"
-      sha256  "0e7d4b97b517a89d3762fc7ca0dae698d5b939fd91c7564cbf86bdd107a78f64"
+      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.4/solidinvoice-mac-arm64"
+      sha256  "d432c6a42e2c58b938292fe822128bc5b635010e4980a651889fa9b1ec3432ca"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.2/solidinvoice-linux-amd64"
-      sha256  "8b3a395d9794455f0b364ea44343775a902c2e539924dde6a00e39fd85277925"
+      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.4/solidinvoice-linux-amd64"
+      sha256  "db3cf3b5c6c64e5733e001f587b7264f1f66e9b4b987f9523b9f6654d5a74cff"
     end
     if Hardware::CPU.arm?
-      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.2/solidinvoice-linux-arm64"
-      sha256  "2369b913c103dd84840c5e015ee25bc09897c0f0f86766b4be93b99c9902b2d2"
+      url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.4/solidinvoice-linux-arm64"
+      sha256  "c4faf60b1362019a0ed1f5fa01253142670f9faf4c9e44f9deacaebc30d5f46a"
     end
   end
 
