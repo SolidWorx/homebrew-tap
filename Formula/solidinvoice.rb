@@ -3,6 +3,16 @@ class Solidinvoice < Formula
   homepage "https://solidinvoice.co"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/SolidWorx/homebrew-tap/releases/download/solidinvoice-3.1.4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0f5fe743e23a97d6034ffb564301de27c3958ccf4ba365467e5252c0a0552f7b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e164587c1c84f056b17050d14d32a93904066c98796a920e788956adb5080c77"
+    sha256 cellar: :any_skip_relocation, tahoe:         "7e83167b7d16a13cd790c25c1fac1d77203309d0a4a18fd0493b5bac7840f5f0"
+    sha256 cellar: :any_skip_relocation, sequoia:       "19fabbdec4267268f2d8391a2cf4ff410460a565d35dd97b55efac70b82e6771"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "55e1ba372732934cc5dd38b0473c652ca98e20de8e81f2baeff98a181b8fad3d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "79c8cfee1d621038a84111acf32c59ec729fc56b1a171e34e8cfcbb9ca105358"
+  end
+
   on_macos do
     if Hardware::CPU.intel?
       url     "https://github.com/solidinvoice/solidinvoice/releases/download/3.1.4/solidinvoice-mac-amd64"
