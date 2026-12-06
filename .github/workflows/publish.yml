@@ -25,19 +25,19 @@ jobs:
       - name: Set up git
         uses: Homebrew/actions/git-user-config@main
 
-      # pull_request checks out the PR merge commit; pr-pull must start from main
-      # or its cherry-pick of the PR commit comes up empty.
-      - name: Reset tap to main
-        run: |
-          cd "$(brew --repository "$GITHUB_REPOSITORY")"
-          git fetch origin main
-          git reset --hard FETCH_HEAD
-
+      # pull_request checks out the PR merge commit and sets GITHUB_SHA to it.
+      # pr-pull must start from main and diff against main, or it finds no
+      # formula change (empty cherry-pick, "formulae don't need bottles").
       - name: Pull bottles
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
-        run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
+        run: |
+          tap="$(brew --repository "$GITHUB_REPOSITORY")"
+          git -C "$tap" fetch origin main
+          git -C "$tap" reset --hard FETCH_HEAD
+          GITHUB_SHA="$(git -C "$tap" rev-parse HEAD)" \
+            brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
 
       - name: Push commits
         uses: Homebrew/actions/git-try-push@main
